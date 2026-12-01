@@ -49,6 +49,13 @@ test('a collection carries grouping or the folder keys, never both, and a folder
   ]);
 });
 
+test('a framework property never takes a name the standard reserves', () => {
+  assert.deepEqual(says(broken('reserved-name.yaml')), [
+    'properties.custom[0].name: takes a name the standard reserves (id, title, summary, variant, eidos)',
+    'properties.tools.pager[0].name: takes a name the standard reserves (id, title, summary, variant, eidos)',
+  ]);
+});
+
 test('options are a non-empty list, and never on an Object', () => {
   assert.deepEqual(says(broken('options.yaml')), ['properties.custom[0].options: is an empty list', 'properties.custom[1]: carries options on an Object, which is a fault']);
 });

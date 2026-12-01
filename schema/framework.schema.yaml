@@ -1,11 +1,11 @@
-# The rules EIDOS.md 5.12.0 sets for a framework document, `.eidos/Framework.yaml`, as a JSON Schema
+# The rules EIDOS.md 5.15.0 sets for a framework document, `.eidos/Framework.yaml`, as a JSON Schema
 # (draft 2020-12) written in YAML. It is a rule set applied to the parsed YAML: the framework stays
 # YAML. Each part says the EIDOS.md section it comes from. Where EIDOS.md leaves a thing open (a
 # tool's keys on an entry, the generated index), the schema allows it rather than forbids it.
 # Checked by `npm run check:frameworks`; frozen per release beside the standard in versions/.
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: https://github.com/BuildableWorks/Eidos/schema/framework.schema.yaml
-title: Eidos framework document (Framework.yaml), standard 5.12.0
+title: Eidos framework document (Framework.yaml), standard 5.15.0
 description: >-
   EIDOS.md, `Framework.yaml`: "One per project, `Framework.yaml` or `.yml`, snake_case, comments
   welcome. Every path is relative to `.eidos/`." The keys are the ones its sample names.
@@ -48,7 +48,7 @@ properties:
         items: { $ref: '#/$defs/property' }
       custom:
         type: array
-        items: { $ref: '#/$defs/property' }
+        items: { $ref: '#/$defs/frameworkProperty' }
       tools:
         description: >-
           Plugins: a tool's name is "lowercase letters, digits, hyphens, unique in the project;
@@ -57,7 +57,7 @@ properties:
         propertyNames: { $ref: '#/$defs/toolName' }
         additionalProperties:
           type: array
-          items: { $ref: '#/$defs/property' }
+          items: { $ref: '#/$defs/frameworkProperty' }
   vocabulary:
     description: '`vocabulary`: "the project''s own terms. Starts empty."'
     type: array
@@ -309,6 +309,18 @@ $defs:
     then:
       not: { required: [options] }
       x-says: carries options on an Object, which is a fault
+
+  frameworkProperty:
+    description: >-
+      Properties: "`id`, `title`, `summary`, `variant`, and `eidos` are reserved. A framework property
+      that takes one is a fault." The owner's and a tool's blocks hold properties of the standard's
+      shape under any other name.
+    allOf:
+      - { $ref: '#/$defs/property' }
+      - properties:
+          name:
+            not: { pattern: '^([Ii][Dd]|[Tt][Ii][Tt][Ll][Ee]|[Ss][Uu][Mm][Mm][Aa][Rr][Yy]|[Vv][Aa][Rr][Ii][Aa][Nn][Tt]|[Ee][Ii][Dd][Oo][Ss])$' }
+            x-says: takes a name the standard reserves (id, title, summary, variant, eidos)
 
   term:
     description: >-

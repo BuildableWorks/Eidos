@@ -25,7 +25,7 @@ Find the project by its `.eidos/` marker. `Framework.yaml` carries the version, 
 ## Authoring
 
 1. **Place it.** Pick the collection, the folder, and the variant: the nearest default on the folder's path, else the collection's, unless the owner chooses; with neither, offer the collection's templates and write none if the owner wants none. Read that variant's template for the body; with no template, the body is the owner's own sections.
-2. **Frontmatter from the Properties table.** Generate the required properties that apply to the collection; add an optional one only when the owner gives it a value; offer the list where a property has `options`; write the `variant` you resolved. Write `summary` now. Name the file for its title in `naming`, with a permanent `id` inside in whatever form the project uses.
+2. **Frontmatter from the Properties table.** Generate the required properties that apply to the collection; add an optional one only when the owner gives it a value; offer the list where a property has `options`; write the variant you resolved in the `eidos` block, as `eidos.variant`. Write `summary` now. Name the file for its title in `naming`, with a permanent `id` inside in whatever form the project uses.
 3. **Body from the template.** Lead with its opening sections, press hardest on non-goals, capture the rest as it surfaces. Where the owner is vague, ask. Link other blueprints and files with relative markdown links, never bare names.
 
 A framing doc is a blueprint like any other, kept loose. A top-level doc has no template, just light frontmatter and an entry under `top_level`; `format` organizes an existing draft.

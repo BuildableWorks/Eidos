@@ -1,0 +1,9 @@
+# A framework that declares properties under names the standard reserves: its settings block, and variant, which moved into it.
+eidos_version: 5.15.0
+properties:
+  custom:
+    - { name: eidos, type: Text, meaning: "Ours." }
+    - { name: status, type: Text, meaning: "Fine." }
+  tools:
+    pager:
+      - { name: Variant, type: Text, meaning: "The pager's own." }

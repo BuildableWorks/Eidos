@@ -48,6 +48,7 @@ If a snapshot is missing, say so. Never fabricate a version's contract.
 
 Full detail in `versions/MIGRATIONS.md`.
 
+- **5.15.0**: settings move under `eidos`; `variant` becomes `eidos.variant`, the page's look (`icon`, `color`) and `header` join it, and `id`, `title`, `summary`, `variant`, `eidos` are reserved. Set the version, rewrite the core block (`eidos` replaces `variant`), move each top-level `variant` into `eidos.variant` changing nothing else; a file holding both with different values and a framework property named after a reserved name are the owner's.
 - **5.14.0**: additive; `variant: none` opts a blueprint out of a default, `default_variant: none` a folder, and `none` is never a variant's name. Set the version and rewrite the core block; rename a variant named `none` with the owner.
 - **5.13.1**: prose only; bump.
 - **5.13.0**: additive; a template is opt-in, so a blueprint with no `variant` and no default conforms and a collection may declare no variants. Set the version; nothing else moves.

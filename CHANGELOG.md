@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 **Entries are plugin releases.** The plugin and the standard version separately: the plugin moves on every shipped release, the standard only when the text of `EIDOS.md` moves. Each entry from 4.3.2 on names the standard it ships, so **Standard: unchanged** means your Eidos folders need nothing; entries before that predate the split, when the two were one number. The current standard always lives in `EIDOS.md`; each of its releases is frozen in `versions/` under its full semver name, with the upgrade path in `versions/MIGRATIONS.md`.
 
+## [5.15.0] - 2026-12-01 — Standard: 5.15.0
+
+**The standard moves to 5.15.0: a page's settings live in one `eidos` block.** `variant` moves to `eidos.variant`, a page's icon, color, and header image join it, and no setting ever takes a name a framework's own properties could want.
+
+### Added
+
+- **The `eidos` block.** A property that tells a tool how to treat the page sits inside the `eidos` Object, whose keys the standard alone declares: `variant`, `icon` (`lucide:<name>` or an emoji), `color` (a tone or `#rrggbb`), and `header` (`image`, `position`, `credit`). `eidos` replaces `variant` as the fourth standard property.
+- **Reserved names.** `id`, `title`, `summary`, `variant`, and `eidos` are reserved: a framework property that takes one is a fault, and the schema says so.
+
+### Changed
+
+- **`variant` is `eidos.variant`.** Same meaning, same resolution. A top-level `variant` is deprecated: still read through 5.x, `eidos.variant` first, and surfaced with its fix; 6.0 stops reading it. The hop in `versions/MIGRATIONS.md` moves each file, changing nothing else in it.
+- **The seeds** target 5.15.0, with `eidos` in their core block.
+
 ## [5.14.1] - 2026-11-13 — Standard: unchanged
 
 **The three seeds start a project with everything Eidos now offers, named in kebab-case with readable titles.** A new software, book, or research project opens on a README that says in plain words what goes in each folder and where to begin, and comes with a backlog, signed-off decisions, reading budgets, and icons. The standard is unchanged.
