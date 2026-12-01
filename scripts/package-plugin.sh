@@ -82,6 +82,7 @@ zip -rqX "$out" . \
      '.obsidian/*' \
      'dist/*' \
      'node_modules/*' \
+     '*/plugins/*/local.yaml' \
      '*.DS_Store' '*/.DS_Store'
 
 size=$(du -h "$out" | cut -f1 | tr -d '[:space:]')
