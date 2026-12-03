@@ -1,6 +1,6 @@
 # Eidos
 
-**Version:** 5.15.0
+**Version:** 5.16.0
 
 Eidos is a way to define a product in markdown: an app, a book, a study, anything work produces that has a shape. The structure is data in a hidden folder that a tool can check against; the product is written in markdown against that structure. One file is the complete source of truth for one unit of the product, as true of something planned as of something long shipped.
 
@@ -73,7 +73,7 @@ The top level of `.eidos/` is the standard's. A tool keeps what it needs in `.ei
 One per project, `Framework.yaml` or `.yml`, snake_case, comments welcome. Every path is relative to `.eidos/`.
 
 ```yaml
-eidos_version: 5.15.0
+eidos_version: 5.16.0
 naming: kebab-case            # kebab-case (default) | TitleCase | Title Case
 top_level:
   - { title: <Title>, path: ../<Doc>.md, description: one line }
@@ -102,6 +102,7 @@ properties:
     - { name: <name>, type: Text, applies_to: all, required: true, meaning: one line }
     - { name: <name>, type: Text, applies_to: [<Collection>], options: [<Value>, <Value>], meaning: one line }
     - { name: <name>, type: Text, applies_to: [top_level], meaning: one line }   # the top-level docs
+    - { name: <name>, type: Date, applies_to: all, stamp: modified, meaning: one line }   # a tool keeps the date
   tools:
     <tool>:
       - { name: <name>, type: Text, applies_to: all, meaning: one line }
@@ -114,7 +115,7 @@ index:                        # generated; never hand-edited
 
 - **`top_level`**: every file at the top of the project, each a `title`, `path`, and `description`.
 - **`folders`**: every folder at the top of the project, each a `name` and `description`, and `owned_by` when something owns it. A folder, a collection's folder, and a variant may carry `title`, the name people read; absent, tools show `name`. `name` remains the path and the key everything refers to, and a tool never matches a path or a folder property's value against `title`. A `@eidos/collections` folder may carry `variants`, its templates, and may declare none (`default: true` marks the collection's default; with none marked, it has none), and may carry `label`, `folder_property`, `loose_files`, `undeclared_folders`, and `folders`, the folders it declares, each with `folders` of its own. A collection's folder may name a default with `default_variant`, one of the collection's variants or `none`. `none` is never a variant's name: a variant so named is a fault. A malformed owner, or an `@eidos/` kind the standard does not name, is a fault; a tool's owner never is.
-- **`properties`**: one block per owner. `core` holds the standard properties, rewritten by a migration. `custom` is the owner's. `tools.<tool>` is that tool's alone. The six keys the standard names are the standard's; any other key on an entry is a tool's.
+- **`properties`**: one block per owner. `core` holds the standard properties, rewritten by a migration. `custom` is the owner's. `tools.<tool>` is that tool's alone. The seven keys the standard names are the standard's; any other key on an entry is a tool's.
 - **`vocabulary`**: the project's own terms. Starts empty.
 - **`index`**: every collection's blueprints, rebuilt wholesale by whatever indexes the project, which touches no other key.
 
@@ -124,12 +125,13 @@ A template is body only: sections in order, under set names, with guidance. Fron
 
 ### Properties
 
-Each entry: `name`, `type`, `applies_to`, `required`, `meaning`, and `options` when the value is one of a closed set.
+Each entry: `name`, `type`, `applies_to`, `required`, `meaning`, `options` when the value is one of a closed set, and `stamp` when a tool keeps the date.
 
 - **type** is one of Text, List, Number, Checkbox, Date, Date & time, Object, matched in any case; any other is a fault. An Object is a mapping whose values are scalars, lists, or further mappings. The standard declares no keys inside it: what they mean is the owner's, or the tool's that writes them.
 - **applies_to** is `all` or a list of collections, where `top_level` names the top-level docs. `all` is every collection; a property reaches the top-level docs only when its list names `top_level`, and `top_level` is never a collection's name.
 - **required** (absent = `false`): a required property is generated into every new blueprint and surfaced when missing. An optional one is written when it has a value; its absence is never a gap. An Object holding no key (absent, null, or `{}`) is empty.
 - **options**: an ordered, non-empty list of allowed values, compared exactly. An off-list value is surfaced, never refused. An empty list is a fault, as is `options` on an Object. No default rides with it. `eidos.variant` and a folder property take their sets from the structure and never carry `options`.
+- **stamp**: on a Date or Date & time, the moment a tool writes the value for you. `created` is written once, when a tool makes the file; `modified` each time a tool's save changes the file. A Date takes the day and a Date & time the minute, in local time. A save that changes nothing but the stamped value keeps it as written, and a file changed outside a tool keeps what it holds until a tool next saves it. `stamp` on any other type is a fault.
 
 The block a property sits in owns it, and only the owner writes there. The standard properties, in `core`:
 

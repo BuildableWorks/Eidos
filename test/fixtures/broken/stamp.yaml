@@ -1,0 +1,7 @@
+# A stamp on a Text, and a stamp that names neither moment.
+eidos_version: 5.16.0
+properties:
+  custom:
+    - { name: reviewed, type: Text, applies_to: all, stamp: modified, meaning: when it was last read }
+    - { name: date_published, type: Date, applies_to: all, stamp: published, meaning: when it went out }
+    - { name: date_touched, type: date & time, applies_to: all, stamp: modified, meaning: the last change }

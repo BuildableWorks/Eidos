@@ -268,8 +268,8 @@ $defs:
 
   property:
     description: >-
-      Properties: "Each entry: `name`, `type`, `applies_to`, `required`, `meaning`, and `options`
-      when the value is one of a closed set." Rule 8: "Every property has a type, a meaning, and an
+      Properties: "Each entry: `name`, `type`, `applies_to`, `required`, `meaning`, `options` when
+      the value is one of a closed set, and `stamp` when a tool keeps the date." Rule 8: "Every property has a type, a meaning, and an
       owner." The standard properties table carries no `applies_to` and `required` may be absent, so the list is
       not the required set: name, type, and meaning are. `properties`: "any other key on an entry is a tool's", so other keys are allowed.
     type: object
@@ -302,13 +302,28 @@ $defs:
           list is a fault, as is `options` on an Object."
         type: array
         minItems: 1
-    if:
-      required: [type]
-      properties:
-        type: { pattern: '^[Oo][Bb][Jj][Ee][Cc][Tt]$' }
-    then:
-      not: { required: [options] }
-      x-says: carries options on an Object, which is a fault
+      stamp:
+        description: >-
+          Properties: "stamp: on a Date or Date & time, the moment a tool writes the value for you.
+          `created` is written once, when a tool makes the file; `modified` each time a tool's save
+          changes the file."
+        x-says: is neither created nor modified
+        enum: [created, modified]
+    allOf:
+      - if:
+          required: [type]
+          properties:
+            type: { pattern: '^[Oo][Bb][Jj][Ee][Cc][Tt]$' }
+        then:
+          not: { required: [options] }
+          x-says: carries options on an Object, which is a fault
+      - if:
+          required: [stamp]
+        then:
+          properties:
+            type:
+              pattern: '^([Dd][Aa][Tt][Ee]|[Dd][Aa][Tt][Ee] & [Tt][Ii][Mm][Ee])$'
+              x-says: carries a stamp, which only a Date or Date & time takes
 
   frameworkProperty:
     description: >-

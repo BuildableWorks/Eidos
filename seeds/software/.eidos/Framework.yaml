@@ -1,7 +1,7 @@
 # The framework document: the structure this project is written in. See EIDOS.md for what each key means;
 # the `eidos` CLI edits this file. Every path is relative to this folder.
 
-eidos_version: 5.15.0
+eidos_version: 5.16.0
 
 # kebab-case | TitleCase. `eidos configure:naming` moves the project to another, renaming every file and keeping each old name as its title.
 naming: kebab-case
@@ -59,11 +59,11 @@ properties:
     - { name: summary, type: Text, meaning: "One line: what this blueprint is. Feeds the index; absent, the index flags it." }
     - { name: eidos, type: Object, meaning: "The settings that tell a tool how to treat the page: variant, icon, color, header. The standard declares its keys." }
   # Yours. The seed ships defaults; keep, scope, or drop any of them.
-  # `eidosmd: { new: today }` is the eidos CLI's key, which the standard reads past: `eidos new` fills the date as it scaffolds a blueprint.
+  # `stamp` has a tool keep the date: `created` when the blueprint is made, `modified` on every save that changes it.
   custom:
     - { name: status, type: Text, applies_to: all, options: [ Draft, In Review, Approved, Deprecated, Archived ], meaning: "Where the blueprint stands as a definition: Draft while it is written, In Review while the team reads it, Approved once it is agreed, Deprecated when the product moves past it, Archived when kept only for the record. The work it takes lives on the Backlog." }
-    - { name: date_created, type: Date, applies_to: all, meaning: "YYYY-MM-DD. Set once.", eidosmd: { new: today } }
-    - { name: date_modified, type: Date, applies_to: all, meaning: "YYYY-MM-DD. The last change.", eidosmd: { new: today } }
+    - { name: date_created, type: Date, applies_to: all, stamp: created, meaning: "YYYY-MM-DD. Set once, when the blueprint is made." }
+    - { name: date_modified, type: Date, applies_to: all, stamp: modified, meaning: "YYYY-MM-DD. The last change." }
     - { name: tags, type: List, applies_to: all, meaning: "Free tags." }
     - { name: domain, type: Text, applies_to: [ specs ], meaning: "The folder: the path of the blueprint's folder in the collection, such as a/b. A value that is not its folder warns." }
     - { name: depends_on, type: List, applies_to: [ specs ], meaning: "Blueprints this one needs, each a markdown link." }

@@ -60,6 +60,10 @@ test('options are a non-empty list, and never on an Object', () => {
   assert.deepEqual(says(broken('options.yaml')), ['properties.custom[0].options: is an empty list', 'properties.custom[1]: carries options on an Object, which is a fault']);
 });
 
+test('a stamp is created or modified, and only on a Date or Date & time', () => {
+  assert.deepEqual(says(broken('stamp.yaml')), ['properties.custom[0].type: carries a stamp, which only a Date or Date & time takes', 'properties.custom[1].stamp: is neither created nor modified']);
+});
+
 test('the document’s own shape: its version, naming, keys, entries, templates, tool names, and terms', () => {
   const problems = broken('shape.yaml');
   assert.deepEqual(says(problems), [

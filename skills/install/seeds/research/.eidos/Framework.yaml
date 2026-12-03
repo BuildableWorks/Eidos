@@ -1,7 +1,7 @@
 # The framework document: the structure this project is written in. See EIDOS.md for what each key means;
 # the `eidos` CLI edits this file. Every path is relative to this folder.
 
-eidos_version: 5.15.0
+eidos_version: 5.16.0
 
 # kebab-case | TitleCase | Title Case. Settled at install; changing it later means renaming files.
 naming: kebab-case
@@ -68,11 +68,11 @@ properties:
     - { name: summary, type: Text, meaning: "One line: what this blueprint is. Feeds the index; absent, the index flags it." }
     - { name: eidos, type: Object, meaning: "The settings that tell a tool how to treat the page: variant, icon, color, header. The standard declares its keys." }
   # Yours. The seed ships defaults; keep, scope, or drop any of them.
-  # `eidosmd: { new: today }` is the eidos CLI's key, which the standard reads past: `eidos new` fills the date as it scaffolds a blueprint.
+  # `stamp` has a tool keep the date: `created` when the blueprint is made, `modified` on every save that changes it.
   custom:
     - { name: status, type: Text, applies_to: all, options: [ Draft, Open, Running, Answered, Inconclusive, Abandoned ], meaning: "Lifecycle stage: Draft while the question is shaped, Open once it is set, Running while evidence is gathered, then Answered, Inconclusive, or Abandoned, each kept as part of what the program knows." }
-    - { name: date_created, type: Date, applies_to: all, meaning: "YYYY-MM-DD. Set once.", eidosmd: { new: today } }
-    - { name: date_modified, type: Date, applies_to: all, meaning: "YYYY-MM-DD. The last change.", eidosmd: { new: today } }
+    - { name: date_created, type: Date, applies_to: all, stamp: created, meaning: "YYYY-MM-DD. Set once, when the blueprint is made." }
+    - { name: date_modified, type: Date, applies_to: all, stamp: modified, meaning: "YYYY-MM-DD. The last change." }
     - { name: tags, type: List, applies_to: all, meaning: "Free tags." }
     - { name: strand, type: Text, applies_to: [ investigations ], meaning: "The folder: the path of the blueprint's folder in the collection, such as a strand or strand/study. A value that is not its folder warns." }
     - { name: depends_on, type: List, applies_to: [ investigations ], meaning: "Investigations, data, or approvals this one needs first, each a markdown link." }

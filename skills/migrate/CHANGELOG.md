@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 **Entries are plugin releases.** The plugin and the standard version separately: the plugin moves on every shipped release, the standard only when the text of `EIDOS.md` moves. Each entry from 4.3.2 on names the standard it ships, so **Standard: unchanged** means your Eidos folders need nothing; entries before that predate the split, when the two were one number. The current standard always lives in `EIDOS.md`; each of its releases is frozen in `versions/` under its full semver name, with the upgrade path in `versions/MIGRATIONS.md`.
 
+## [5.16.0] - 2026-12-02 — Standard: 5.16.0
+
+**The standard moves to 5.16.0: a date a tool keeps for you is declared on its property.** A Date or Date & time row may say `stamp: created` or `stamp: modified`, so the framework, not a tool's settings, says which dates are written for you.
+
+### Added
+
+- **`stamp` on a property.** `created` is written once, when a tool makes the file; `modified` each time a tool's save changes the file. A Date takes the day and a Date & time the minute, in local time. A save that changes nothing but the stamped value keeps it as written. `stamp` on any other type is a fault, and the schema says so.
+
+### Changed
+
+- **The seeds** target 5.16.0: `date_created` is `stamp: created` and `date_modified` is `stamp: modified`, in place of the eidos CLI's `eidosmd: { new: today }` and the Linter's `on_save` rule.
+
 ## [5.15.0] - 2026-12-01 — Standard: 5.15.0
 
 **The standard moves to 5.15.0: a page's settings live in one `eidos` block.** `variant` moves to `eidos.variant`, a page's icon, color, and header image join it, and no setting ever takes a name a framework's own properties could want.
