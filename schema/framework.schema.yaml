@@ -1,11 +1,11 @@
-# The rules EIDOS.md 5.15.0 sets for a framework document, `.eidos/Framework.yaml`, as a JSON Schema
+# The rules EIDOS.md 5.17.0 sets for a framework document, `.eidos/Framework.yaml`, as a JSON Schema
 # (draft 2020-12) written in YAML. It is a rule set applied to the parsed YAML: the framework stays
 # YAML. Each part says the EIDOS.md section it comes from. Where EIDOS.md leaves a thing open (a
 # tool's keys on an entry, the generated index), the schema allows it rather than forbids it.
 # Checked by `npm run check:frameworks`; frozen per release beside the standard in versions/.
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: https://github.com/BuildableWorks/Eidos/schema/framework.schema.yaml
-title: Eidos framework document (Framework.yaml), standard 5.15.0
+title: Eidos framework document (Framework.yaml), standard 5.17.0
 description: >-
   EIDOS.md, `Framework.yaml`: "One per project, `Framework.yaml` or `.yml`, snake_case, comments
   welcome. Every path is relative to `.eidos/`." The keys are the ones its sample names.
@@ -20,6 +20,14 @@ properties:
     type: string
     pattern: '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z.-]+)?$'
     x-says: is not a version (MAJOR.MINOR.PATCH)
+  id:
+    description: >-
+      `id`: "the project's stable identity, in any form, assigned once and never changed, so another
+      project can link to it."
+    type: string
+    minLength: 1
+    pattern: '^[^\s/#]+$'
+    x-says: is not an id (one word, no spaces, slashes, or #)
   naming:
     description: >-
       Naming: "Everything a human reads in the tree follows `naming`. Absent means `kebab-case`."

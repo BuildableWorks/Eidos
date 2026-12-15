@@ -1,6 +1,6 @@
 # Eidos
 
-**Version:** 5.16.0
+**Version:** 5.17.0
 
 Eidos is a way to define a product in markdown: an app, a book, a study, anything work produces that has a shape. The structure is data in a hidden folder that a tool can check against; the product is written in markdown against that structure. One file is the complete source of truth for one unit of the product, as true of something planned as of something long shipped.
 
@@ -73,7 +73,8 @@ The top level of `.eidos/` is the standard's. A tool keeps what it needs in `.ei
 One per project, `Framework.yaml` or `.yml`, snake_case, comments welcome. Every path is relative to `.eidos/`.
 
 ```yaml
-eidos_version: 5.16.0
+eidos_version: 5.17.0
+id: <id>                      # optional: the project's own, assigned once, never changed
 naming: kebab-case            # kebab-case (default) | TitleCase | Title Case
 top_level:
   - { title: <Title>, path: ../<Doc>.md, description: one line }
@@ -113,6 +114,7 @@ index:                        # generated; never hand-edited
     - { id: <id>, title: <Title>, summary: <summary>, path: <Folder>/<Folder>/<Title>.md, folder: <Folder>/<Folder> }
 ```
 
+- **`id`**: the project's stable identity, in any form, assigned once and never changed, so another project can link to it. Absent, the project cannot be linked to from another. A copy of a project made to become a new one takes a new `id`; a clone of the same project keeps it.
 - **`top_level`**: every file at the top of the project, each a `title`, `path`, and `description`.
 - **`folders`**: every folder at the top of the project, each a `name` and `description`, and `owned_by` when something owns it. A folder, a collection's folder, and a variant may carry `title`, the name people read; absent, tools show `name`. `name` remains the path and the key everything refers to, and a tool never matches a path or a folder property's value against `title`. A `@eidos/collections` folder may carry `variants`, its templates, and may declare none (`default: true` marks the collection's default; with none marked, it has none), and may carry `label`, `folder_property`, `loose_files`, `undeclared_folders`, and `folders`, the folders it declares, each with `folders` of its own. A collection's folder may name a default with `default_variant`, one of the collection's variants or `none`. `none` is never a variant's name: a variant so named is a fault. A malformed owner, or an `@eidos/` kind the standard does not name, is a fault; a tool's owner never is.
 - **`properties`**: one block per owner. `core` holds the standard properties, rewritten by a migration. `custom` is the owner's. `tools.<tool>` is that tool's alone. The seven keys the standard names are the standard's; any other key on an entry is a tool's.
@@ -204,6 +206,8 @@ Exceptions: `.eidos/` is lowercase, `README.md` keeps its name, a folder propert
 
 A standard markdown link, path relative to the file it sits in, text the human title, `#heading` for a section. Properties that point outward hold links too, quoted in YAML. Files that are not blueprints are linked or embedded the same way (`![Login flow](../assets/login-flow.png)`): no wikilinks, no absolute paths, no resolution by filename. A check verifies the path resolves. If a target has no blueprint yet, name it plainly.
 
+A link to another project is the one exception: `eidos://<id>/<path>`, the other project's `id` and the path from its root, `#heading` as ever, with that project's name in the text (`[Linking in the Eidos standard](eidos://7f3c2a9e/EIDOS.md#linking)`), so a reader that cannot follow it still knows where it goes. It is written only for a target in another project: an `eidos://` link naming the project it sits in is a fault, its fix the relative path. A check verifies such a link where the other project is at hand, and otherwise leaves it as written.
+
 ### Bodies
 
 A blueprint's body follows its variant's template, when it has one: keep the order and names, leave out a section that doesn't apply rather than leaving it empty, and write it like a person would read it. A blueprint with no template is its author's own sections. A top-level doc is loose prose, revised in place, with no template.
@@ -253,5 +257,5 @@ Semantic Versioning. This file's version moves only when its text moves; a frame
 - **Leave plugins, regions, and owned folders to their owners.** Carry them across as found; fault only an opener with no closer.
 - **Navigate by the framework document,** not the tree: `top_level`, `folders`, `index`. Check the project against it and surface what is missing on either side; never invent a description, never delete a file.
 - **Authoring:** take the Properties table, Vocabulary, naming, and the collection's variants; generate frontmatter from the required properties; follow the template's sections, pressing hardest on non-goals; where the owner is vague, ask.
-- **Validating:** frontmatter, a blueprint's and a top-level doc's, against every block of the Properties table, each value against its type and a type outside the list faulted; body against the blueprint's variant, where it has one; a folder's `default_variant` the collection does not declare surfaced like an unknown variant; a blueprint without `eidos.variant` and no default on its folder's path or in its collection, or with `variant: none`, valid, its body checked against nothing; a setting in its old place (a top-level `variant`) surfaced with its fix, two places that disagree surfaced with neither value dropped, a key in `eidos` the standard does not declare surfaced, a header `image` naming an asset that is not there surfaced with the fix, and a framework property named after a reserved name faulted; links resolve; no work-tracking fields; near-misses flagged. Surface, don't block.
+- **Validating:** frontmatter, a blueprint's and a top-level doc's, against every block of the Properties table, each value against its type and a type outside the list faulted; body against the blueprint's variant, where it has one; a folder's `default_variant` the collection does not declare surfaced like an unknown variant; a blueprint without `eidos.variant` and no default on its folder's path or in its collection, or with `variant: none`, valid, its body checked against nothing; a setting in its old place (a top-level `variant`) surfaced with its fix, two places that disagree surfaced with neither value dropped, a key in `eidos` the standard does not declare surfaced, a header `image` naming an asset that is not there surfaced with the fix, and a framework property named after a reserved name faulted; links resolve, a link to another project where that project is at hand, and one naming its own project faulted; no work-tracking fields; near-misses flagged. Surface, don't block.
 - **Facilitate, don't author.** Never invent a blueprint's purpose or hand back a finished one to rubber-stamp.

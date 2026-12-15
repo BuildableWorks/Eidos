@@ -6,6 +6,10 @@ A migration is a **diff between two snapshots**, so these are conveniences, not 
 
 Each entry says what moves, what stays, and what needs a human decision.
 
+## 5.16.0 → 5.17.0
+
+**Additive: set `eidos_version: 5.17.0`; nothing else has to move.** `Framework.yaml` may carry `id`, the project's own stable identity, assigned once and never changed; a project without one cannot be linked to from another, and nothing else depends on it. A link to another project is written `eidos://<id>/<path>#heading`, the other project's `id` and the path from its root, with that project's name in the link text; a check verifies it where that project is at hand and leaves it as written otherwise. An `eidos://` link naming the project it sits in is a fault, fixed by writing the relative path. Links within a project are unchanged. **Needs the owner:** where a blueprint names another project in plain text, or links out of the project by a relative path (`../../other-project/...`), whether to make it an `eidos://` link once that project has an `id`. Templates, properties, regions, plugins, and owned folders are untouched; no file or folder moves.
+
 ## 5.15.0 → 5.16.0
 
 **Additive: set `eidos_version: 5.16.0`; nothing else has to move.** A Properties row may carry a seventh key, `stamp`, on a Date or Date & time: `created` has a tool write the date once, when it makes the file, and `modified` each time its save changes the file. A row without `stamp` reads as before, and a check reports nothing new unless a row already carried a `stamp` key of a tool's own on another type. The core block is unchanged. A tool that kept date stamping in its own settings or keys (Eidos MD's Linter `on_save` rules, its `eidosmd: { new: today }` on a date) may move each onto the row as `stamp`: a property stamped on every save becomes `modified`, one filled only when a blueprint is scaffolded becomes `created`, and the tool's own setting goes. **Needs the owner:** nothing; no blueprint's value changes until a tool next saves it. Templates, the Vocabulary, regions, plugins, and owned folders are untouched; no file or folder moves.

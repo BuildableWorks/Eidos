@@ -48,6 +48,7 @@ If a snapshot is missing, say so. Never fabricate a version's contract.
 
 Full detail in `versions/MIGRATIONS.md`.
 
+- **5.17.0**: a project may carry its own `id` in `Framework.yaml`, and a link to another project is `eidos://<id>/<path>`, with that project's name in its text. Set the version; nothing moves. A relative path leaving the project for another may become an `eidos://` link once the other project has an `id`; one naming its own project becomes the relative path.
 - **5.16.0**: a Date or Date & time property may carry `stamp` (`created` | `modified`), the date a tool keeps for you. Set the version; a tool's own stamping (the Linter's `on_save`, `eidosmd: { new: today }` on a date) may move onto the row.
 - **5.15.0**: settings move under `eidos`; `variant` becomes `eidos.variant`, the page's look (`icon`, `color`) and `header` join it, and `id`, `title`, `summary`, `variant`, `eidos` are reserved. Set the version, rewrite the core block (`eidos` replaces `variant`), move each top-level `variant` into `eidos.variant` changing nothing else; a file holding both with different values and a framework property named after a reserved name are the owner's.
 - **5.14.0**: additive; `variant: none` opts a blueprint out of a default, `default_variant: none` a folder, and `none` is never a variant's name. Set the version and rewrite the core block; rename a variant named `none` with the owner.

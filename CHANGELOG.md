@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 **Entries are plugin releases.** The plugin and the standard version separately: the plugin moves on every shipped release, the standard only when the text of `EIDOS.md` moves. Each entry from 4.3.2 on names the standard it ships, so **Standard: unchanged** means your Eidos folders need nothing; entries before that predate the split, when the two were one number. The current standard always lives in `EIDOS.md`; each of its releases is frozen in `versions/` under its full semver name, with the upgrade path in `versions/MIGRATIONS.md`.
 
+## [5.17.0] - 2026-12-14 — Standard: 5.17.0
+
+**The standard moves to 5.17.0: one project can link to another.** A project may carry its own `id` in `Framework.yaml`, and a link to another project names it by that id, so it survives the other project being renamed or kept in a different folder.
+
+### Added
+
+- **`id` in `Framework.yaml`**: the project's stable identity, assigned once and never changed. A clone keeps it; a copy made to become a new project takes a new one. The schema reads it.
+- **Links to another project**: `eidos://<id>/<path>#heading`, with the other project's name in the link text so any Markdown reader still says where it goes. Links within a project stay relative paths. An `eidos://` link to the project it sits in is a fault, fixed by the relative path; a check verifies a link to another project where that project is at hand.
+
+### Changed
+
+- **The seeds** target 5.17.0. They carry no `id`: a project made from a seed is given its own.
+
 ## [5.16.0] - 2026-12-02 — Standard: 5.16.0
 
 **The standard moves to 5.16.0: a date a tool keeps for you is declared on its property.** A Date or Date & time row may say `stamp: created` or `stamp: modified`, so the framework, not a tool's settings, says which dates are written for you.

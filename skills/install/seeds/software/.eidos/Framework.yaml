@@ -1,7 +1,7 @@
 # The framework document: the structure this project is written in. See EIDOS.md for what each key means;
 # the `eidos` CLI edits this file. Every path is relative to this folder.
 
-eidos_version: 5.16.0
+eidos_version: 5.17.0
 
 # kebab-case | TitleCase. `eidos configure:naming` moves the project to another, renaming every file and keeping each old name as its title.
 naming: kebab-case
